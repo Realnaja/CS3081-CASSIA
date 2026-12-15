@@ -33,21 +33,23 @@ On Windows, if `python` is not recognized, use `py Codes/demo.py`. Run both comm
 
 You should see: an hourly plan table for a normal day (scenario S1) and a difficult day (scenario S5 with wrong solar and temperature forecasts), then a cost comparison of the fixed policy (B1), the greedy heat policy (B2) and CASSIA. Add `--seed N` to change the random seed or `--quiet` to print only the summaries.
 
-Other commands: `python Codes/evaluate.py --render` (main results), `python Codes/difficult_case.py` (difficult case), `python Codes/make_figures.py` (figures), `python -m pytest Codes/tests` (110 tests).
+Other commands: `python Codes/difficult_case.py` (difficult case, 10 seeds) and `python -m pytest Codes` (110 tests).
 
 ## Files
 
-All code is in the `Codes/` folder:
+All code and data are in the `Codes/` folder:
 
 - `rules.py`, `csp.py`, `astar.py`: the three AI parts (rule base, CSP scheduler, A* heat allocator)
 - `simulator.py`, `controller.py`: the simulator and the hourly replanning loop
 - `evaluate.py`, `sweep.py`, `uncertainty.py`: experiments S1 to S5 and the forecast-error test
 - `demo.py`, `difficult_case.py`: the live demo
-- `data/`, `results/`, `figures/`, `tests/`, `docs/`
+- `jubail_2025_hourly.csv`: the weather data
+- `test_step1.py` to `test_step4.py`: the tests
+- `results.csv`, `sweep.csv`, `uncertainty.csv`, `difficult_case.csv` and `fig_*.png`: saved results and figures used in the report
 
 ## Libraries
 
-pandas, numpy, matplotlib, pytest (all listed in requirements.txt). Weather data: NASA POWER hourly data for Jubail, 2025, stored in `data/`.
+pandas, numpy, matplotlib, pytest (all listed in requirements.txt). Weather data: NASA POWER hourly data for Jubail, 2025, stored in `Codes/jubail_2025_hourly.csv`.
 
 ## Team
 
