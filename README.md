@@ -21,11 +21,15 @@ Python 3.9 or newer is needed.
 pip install -r requirements.txt
 ```
 
+On Windows, if `pip` is not recognized, use `py -m pip install -r requirements.txt` instead.
+
 ## How to run the demo
 
 ```bash
 python Codes/demo.py
 ```
+
+On Windows, if `python` is not recognized, use `py Codes/demo.py`. Run both commands from the folder that contains `README.md` and `Codes`.
 
 You should see: an hourly plan table for a normal day (scenario S1) and a difficult day (scenario S5 with wrong solar and temperature forecasts), then a cost comparison of the fixed policy (B1), the greedy heat policy (B2) and CASSIA. Add `--seed N` to change the random seed or `--quiet` to print only the summaries.
 
