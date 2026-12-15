@@ -1,4 +1,4 @@
-# CASSIA: Cutting Power and Water Use in AI Data Centers
+# CASSIA: Intelligent Resource Management for AI Data Centers
 
 CS3081 Artificial Intelligence, Effat College of Engineering, Fall 2026
 Instructor: Dr Naila Marir
@@ -24,16 +24,16 @@ pip install -r requirements.txt
 ## How to run the demo
 
 ```bash
-python code/demo.py
+python Codes/demo.py
 ```
 
 You should see: an hourly plan table for a normal day (scenario S1) and a difficult day (scenario S5 with wrong solar and temperature forecasts), then a cost comparison of the fixed policy (B1), the greedy heat policy (B2) and CASSIA. Add `--seed N` to change the random seed or `--quiet` to print only the summaries.
 
-Other commands: `python code/evaluate.py --render` (main results), `python code/difficult_case.py` (difficult case), `python code/make_figures.py` (figures), `python -m pytest code/tests` (110 tests).
+Other commands: `python Codes/evaluate.py --render` (main results), `python Codes/difficult_case.py` (difficult case), `python Codes/make_figures.py` (figures), `python -m pytest Codes/tests` (110 tests).
 
 ## Files
 
-All code is in the `code/` folder:
+All code is in the `Codes/` folder:
 
 - `rules.py`, `csp.py`, `astar.py`: the three AI parts (rule base, CSP scheduler, A* heat allocator)
 - `simulator.py`, `controller.py`: the simulator and the hourly replanning loop
