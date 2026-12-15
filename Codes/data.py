@@ -4,7 +4,10 @@ from dataclasses import dataclass
 import pandas as pd
 from config import CFG
 
-_CSV = os.path.join(os.path.dirname(__file__), "data", "jubail_2025_hourly.csv")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_CSV = os.path.join(_HERE, "data", "jubail_2025_hourly.csv")
+if not os.path.exists(_CSV):                       # also works if the CSV sits next to the code
+    _CSV = os.path.join(_HERE, "jubail_2025_hourly.csv")
 _DF = None
 
 def _load():
