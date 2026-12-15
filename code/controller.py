@@ -45,11 +45,14 @@ def run_day(scen, method="cassia", seed=1, node_limit=5000, verify=False):
     stats = dict(astar_nodes=0, ucs_nodes=0, astar_time=0.0, ucs_time=0.0, csp_time=0.0, csp_nodes=0,
                  max_astar_gap=0.0, max_csp_gap=0.0, csp_fallbacks=0)
     for t in range(24):
+        # 1. forecast: hour t is exact, later hours are noisy
         fc = forecast_from(act, t, seed)
         est = {j.id: started.get(j.id, max(j.arrive, t)) for j in jobs}
         P_est = it_load_profile(jobs, est)
+        # 2. rule base: cooling mode and water source for every remaining hour
         modes, why = rules.plan_modes(P_est, fc.T_db, fc.T_wb, scen, s.tank_L, t0=t, prev=prev, dwell=dwell)
         t1 = time.perf_counter()
+        # 3. CSP: choose start hours of the flexible jobs
         sol = csp.solve(jobs, modes, fc, scen, t0=t, fixed_starts=started, node_limit=node_limit)
         stats["csp_time"] += time.perf_counter() - t1
         if sol is None:                                         # fallback: earliest start
@@ -58,10 +61,12 @@ def run_day(scen, method="cassia", seed=1, node_limit=5000, verify=False):
             plan_starts = sol["starts"]; stats["csp_nodes"] += sol["nodes"]; stats["max_csp_gap"] = max(stats["max_csp_gap"], sol["gap"])
         for j in jobs:
             if j.id not in started and plan_starts[j.id] == t: started[j.id] = t
+        # 4. turn the job plan into recoverable heat (q) and water demand (D) per hour
         P_plan = it_load_profile(jobs, {**plan_starts, **started})
         q = [heat.recoverable_q(p) for p in P_plan[t:]]
         D = [cooling.operate(modes[h - t], P_plan[h], fc.T_db[h], fc.T_wb[h])["water_L"] for h in range(t, 24)]
         t1 = time.perf_counter()
+        # 5. heat plan: A* (CASSIA), A* with h=0 (B3) or greedy (B2); only the first hour is used
         if method == "cassia":
             pl = astar.solve(q, D, s.tes_level, scen); a = pl["actions"][0]; stats["astar_nodes"] += pl["expanded"]
         elif method == "b3":
@@ -74,6 +79,7 @@ def run_day(scen, method="cassia", seed=1, node_limit=5000, verify=False):
             stats["max_astar_gap"] = max(stats["max_astar_gap"], abs(pl["cost"] - opt))
             t1 = time.perf_counter(); u = astar.solve(q, D, s.tes_level, scen, use_h=False)
             stats["ucs_time"] += time.perf_counter() - t1; stats["ucs_nodes"] += u["expanded"]
+        # 6. apply hour t on the ACTUAL weather, then replan next hour
         P_t = P_plan[t]
         s, r = sim.step(s, P_t, act.T_db[t], act.T_wb[t], act.pv[t], modes[0], sim.Alloc(*a), scen)
         hours.append(r); dwell = dwell + 1 if modes[0] == prev else 1; prev = modes[0]
@@ -98,7 +104,7 @@ def run_b1(scen, seed=1):
                 break
         else: started[j.id] = j.arrive
     P = it_load_profile(jobs, started); s = sim.initial_state(scen); hours = []
-    for t in range(24):
+    for t in range(24):   # fixed thresholds: free if it can carry the load, else evap, else chiller
         mode = next((m for m in ("free", "evap") if cooling.full_ok(m, P[t], cooling.ambient(m, act.T_db[t], act.T_wb[t]))), "chiller")
         s, r = sim.step(s, P[t], act.T_db[t], act.T_wb[t], act.pv[t], mode, sim.Alloc(), scen); hours.append(r)
     out = _metrics(scen, jobs, started, hours, act); out["method"] = "b1"; return out

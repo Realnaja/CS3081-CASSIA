@@ -32,11 +32,11 @@ def main():
     seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 1
     quiet = "--quiet" in sys.argv
     print("=" * 100 + f"\nCASE 1 (normal): scenario S1, seed {seed}, forecast error +-{CFG['sol_err']:.0%} solar, +-{CFG['temp_err']:.0f} C\n" + "=" * 100)
-    res = dc.run_case("S1", CFG["sol_err"], CFG["temp_err"], seed)
+    res = dc.run_case("S1", CFG["sol_err"], CFG["temp_err"], seed)   # normal case
     if not quiet: show_hours(res["cassia"]["trace"])
     show_summary(res)
     print("\n" + "=" * 100 + f"\nCASE 2 (difficult): scenario S5, seed {seed}, WRONG forecasts: +-{dc.SOL_ERR:.0%} solar, +-{dc.TEMP_ERR:.0f} C; city water limited to 600 L/h\n" + "=" * 100)
-    res = dc.run_case("S5", dc.SOL_ERR, dc.TEMP_ERR, seed)
+    res = dc.run_case("S5", dc.SOL_ERR, dc.TEMP_ERR, seed)   # difficult case: wrong forecasts
     if not quiet: show_hours(res["cassia"]["trace"])
     show_summary(res)
 

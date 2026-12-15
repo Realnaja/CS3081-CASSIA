@@ -36,18 +36,18 @@ def solve(q, D, level0, scen, use_h=True):
     Returns dict(actions, cost, expanded)."""
     from config import scenario_value
     w_W = scenario_value(CFG["w_W"], scen); n = len(q)
-    h = make_h(q, D, w_W, 0) if use_h else (lambda i, l: 0.0)
+    h = make_h(q, D, w_W, 0) if use_h else (lambda i, l: 0.0)   # h = 0 gives uniform-cost search (B3)
     tie = itertools.count(); start = (0, level0)
     best_g = {start: 0.0}; parent = {}; open_ = [(h(0, level0), next(tie), 0.0, start)]; expanded = 0
     while open_:
-        f, _, g, s = heapq.heappop(open_)
+        f, _, g, s = heapq.heappop(open_)        # take the state with the lowest g + h
         if g > best_g.get(s, float("inf")) + 1e-12: continue
         i, lv = s; expanded += 1
-        if i == n:
+        if i == n:                               # goal: all 24 hours planned
             plan = []
             while s in parent: s, a = parent[s][0], parent[s][1]; plan.append(a)
             return dict(actions=plan[::-1], cost=g, expanded=expanded)
-        for a in heat.feasible_actions(lv, q[i]):
+        for a in heat.feasible_actions(lv, q[i]):   # expand every allowed heat action
             nxt = (i + 1, lv + a[2]); g2 = g + hour_cost(i, nxt[1], a, D[i], w_W)
             if g2 < best_g.get(nxt, float("inf")) - 1e-12:           # re-opens a state if a cheaper path appears
                 best_g[nxt] = g2; parent[nxt] = (s, a)
