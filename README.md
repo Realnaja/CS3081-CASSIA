@@ -33,7 +33,7 @@ Other commands: `python code/evaluate.py --render` (main results), `python code/
 
 ## Files
 
-All code is in the `Codes/` folder:
+All code is in the `code/` folder:
 
 - `rules.py`, `csp.py`, `astar.py`: the three AI parts (rule base, CSP scheduler, A* heat allocator)
 - `simulator.py`, `controller.py`: the simulator and the hourly replanning loop
