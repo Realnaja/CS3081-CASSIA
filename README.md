@@ -7,7 +7,7 @@ Group: 1, Sections: 1 and 2
 ## Links
 
 - [GitHub](https://github.com/Realnaja/CS3081-CASSIA)
-- Video: [paste link]
+- Video: [Watch the video](https://drive.google.com/file/d/1lsKsVybq8VyTzlZJd6aJ5VDT0ntLyt01/view?usp=sharing)
 
 ## About the project
 
@@ -53,10 +53,10 @@ pandas, numpy, matplotlib, pytest (all listed in requirements.txt). Weather data
 
 ## Team
 
-| Name | Student ID | What she or he did |
+| Name | Student ID | What she did |
 |---|---|---|
-| Reema Abualnaja | S24209805 | Built the simulator, baselines B1 to B3 and the hourly replanning loop. |
-| Jumaana Musa | S24109373 | Built the rule base, CSP scheduler and A* allocator, and proved and validated A*. |
-| Busra Suleymanoglu | S24109510 | Collected the parameters and data, and ran the S1 to S5 experiments and the forecast-error test. |
+| Reema Abualnaja | S24209805 | Simulator, baselines B1 to B3 and the hourly replanning loop. |
+| Jumaana Musa | S24109373 | Rule base, CSP scheduler and A* allocator; proved and validated A*. |
+| Busra Suleymanoglu | S24109510 | Parameters and data; S1 to S5 experiments and the forecast-error test. |
 
 We all worked on the final report, slides and poster together.
